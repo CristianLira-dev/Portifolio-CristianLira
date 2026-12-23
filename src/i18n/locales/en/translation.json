@@ -1,82 +1,238 @@
 {
-  "header": {
+  "metaTitle": "Cristian Lira • React and Vue front-end developer",
+  "nav": {
     "home": "Home",
+    "projects": "Projects",
     "about": "About",
     "skills": "Skills",
-    "projects": "Projects",
-    "contact": "Contact",
-    "language_name": "English"
+    "contact": "Contact"
   },
-  "hero": {
-    "title": "Building the future of the web with",
-    "style_text": "code and design.",
-    "subtitle": "Front-End Developer | UI/UX Designer",
-    "button_projects": "Explore Projects"
+  "skip": "Skip to content",
+  "language": "Language",
+  "menu": "Navigation menu",
+  "headline1": "Front-end",
+  "headline2": "developer",
+  "intro": "I build React and Vue interfaces that help people manage money, track deadlines and find a pet to adopt.",
+  "seeProjects": "View projects",
+  "cv": "Download CV",
+  "play": "Play background animation",
+  "pause": "Pause animation",
+  "view": "View project",
+  "code": "Code",
+  "more": "Show more projects",
+  "less": "Show fewer",
+  "visit": "Visit website",
+  "screens": "See screens",
+  "expand": "Enlarge image",
+  "prevScreen": "Previous screen",
+  "nextScreen": "Next screen",
+  "close": "Close",
+  "next": "Next project",
+  "contribution": "My contribution",
+  "tech": "Technologies",
+  "team": "Team",
+  "demo": "Demo",
+  "features": "Screens and features",
+  "missing": "Page not found",
+  "aboutTitle": "About me",
+  "country": "Brazil",
+  "bio": "I’m Cristian Lira. I trained in web development at ETEC de Praia Grande and study Systems Analysis and Development at FATEC Praia Grande.",
+  "experience": "For Adote Patas, I worked with the back-end team to display animal records on adoption profiles. In Aura Finance I built a transaction selector that updates the balance with every click.",
+  "areas": {
+    "0": "Reusable components for dashboards, calendars and task boards.",
+    "1": "From prototypes to responsive layouts, with a focus on readability and keyboard navigation.",
+    "2": "API integration, authentication and data storage for web apps."
   },
-  "about": {
-    "title": "About Me",
-    "description_1": "Hello! My name is ",
-    "description_1_2": "I am",
-    "description_1_3": " years old and I am a Front-End Developer passionate about building the modern web. My focus is on creating performant, accessible, and responsive interfaces that solve real problems.",
-    "description_2": "I master the construction of Single Page Applications (SPA) using",
-    "description_2_2": "and",
-    "description_2_3": "always applying architecture best practices, SEO, SSR, and Clean Code. More than mastering syntax, I understand how to connect Front-End to the real world, consuming",
-    "description_2_4": "and integrating complex systems, having experience with PHP and MySQL.",
-    "description_3": "I am always striving for the next level, constantly studying new technologies and honing my skills to deliver increasingly better solutions.",
-    "button": "Download CV"
+  "contactTitle": "Let’s talk",
+  "contactIntro": "Have a job opening, project or idea? Leave a message or email me directly.",
+  "fields": {
+    "email": "Email",
+    "assunto": "Subject",
+    "mensagem": "Message"
   },
-  "contact": {
-    "title": "Get in Touch",
-    "subtitle": "Send your message and I will get back to you as soon as possible",
-    "email_placeholder": "your@email.com",
-    "assunto_label": "Subject",
-    "assunto_placeholder": "What would you like to talk about?",
-    "menssagem": "Message",
-    "email_error_required": "E-mail is required",
-    "email_error_validate": "Please enter a valid e-mail",
-    "assunto_error_required": "Subject is required",
-    "mensagem_error_required": "Message is required",
-    "language": "",
-    "language_URL": "",
-    "button": "Send Message",
-    "loading": "Sending..."
+  "placeholders": {
+    "email": "you@example.com",
+    "assunto": "What would you like to discuss?",
+    "mensagem": "Tell me a little about your proposal."
   },
-  "modal_contato": {
-    "success_title": "Message sent!",
-    "success_message": "Thank you for getting in touch. I will get back to you as soon as possible.",
-    "error_title": "Error sending",
-    "error_message": "An error occurred while sending your message. Please try again later.",
-    "button": "Close"
+  "errors": {
+    "email": "Enter your email.",
+    "invalid": "Enter a valid email address.",
+    "assunto": "Enter a subject.",
+    "mensagem": "Enter a message."
   },
-  "footer": {
-    "title": "Front-End Developer | UI/UX Designer",
-    "subtitle": "Building the future of the web with",
-    "style_text": "code and design.",
-    "title_nav_0": "Navigation",
-    "subtitle_nav_0_0": "Home",
-    "subtitle_nav_0_1": "About",
-    "subtitle_nav_0_2": "Skills",
-    "subtitle_nav_0_3": "Projects",
-    "subtitle_nav_0_4": "Contact",
-    "title_nav_1": "Get in Touch",
-    "brasil": "Brazil",
-    "title_nav_2": "Connect with Me",
-    "subtitle_nav_2_0": "Let's build something amazing together!",
-    "button": "Download CV"
-  },
-  "skills": {
-    "title": "My Skills & Competencies",
-    "subtitle": "Complete technical stack and essential soft skills to deliver",
-    "subtitle_highlight": " high-quality solutions",
-    "tab_hard": "Hard Skills",
-    "tab_soft": "Soft Skills"
-  },
+  "sending": "Sending…",
+  "send": "Send message",
+  "failed": "Could not send your message",
+  "retry": "Your message is still in the form. Try again or use the email link.",
+  "sent": "Message sent",
+  "thanks": "Thanks for reaching out. I’ll reply by email.",
+  "top": "Back to top",
   "projects": {
-    "title": "My Projects",
-    "technologies": "Technologies",
-    "view_project": "View Project",
-    "code": "Code",
-    "see_more": "See More",
-    "see_less": "See Less"
+    "aura-finance": {
+      "kind": "Personal finance",
+      "summary": "Income, bills and savings in one dashboard for individual and shared accounts.",
+      "role": "I built the responsive dashboard and connected records to the API. Selecting rows calculates a subtotal without changing the account balance.",
+      "story": "How much is left from a R$1,200 job?",
+      "example": "In this demo, Marina selects a payment and two expenses of R$320 and R$80. The subtotal becomes R$800. Open the guided tour on the website to explore without signing up.",
+      "screens": {
+        "resumo": [
+          "Monthly overview",
+          "Review the month or hide amounts in public. A monthly bill without a fixed date only affects the balance once marked as paid. The data is fictional."
+        ],
+        "registros": [
+          "Transaction selection",
+          "Filter by type and select rows to include in the calculation."
+        ],
+        "despesas": [
+          "Expenses by category",
+          "Compare the bars to see where most of your budget went."
+        ],
+        "caixinhas": [
+          "Savings goals",
+          "Set money aside for a trip or an emergency. Moving money into savings does not count as an expense."
+        ],
+        "extrato": [
+          "Account statement",
+          "Export a date range as PDF, CSV or OFX. When importing a statement, review categories and potential duplicates before confirming."
+        ],
+        "celular-evolucao": [
+          "Mobile trends",
+          "Track income, expenses and balance over time."
+        ],
+        "celular-caixinhas": [
+          "Transfers",
+          "Choose a goal and transfer funds from your phone."
+        ],
+        "celular-ia": [
+          "Entry with AI",
+          "Type “I spent R$80 on transport yesterday.” AI reads the sentence and saves the transaction once it identifies the details."
+        ]
+      }
+    },
+    "lembrai": {
+      "kind": "Student planner",
+      "summary": "An assistant that turns WhatsApp messages into exams, deadlines and reminders on a calendar.",
+      "role": "I connected a React dashboard to a Python message processor. The interface brings together deadlines, outstanding tasks and study sessions for the week.",
+      "story": "“I have a calculus exam on Friday at 7 pm.”",
+      "example": "In this fictional example, the assistant reads Monday’s message and schedules the exam for Friday the 19th. It appears on the dashboard and calendar.",
+      "screens": {
+        "conversa": [
+          "WhatsApp chat",
+          "Add an exam, ask “What’s on today?” or mark an assignment as done in the chat."
+        ],
+        "painel": [
+          "Daily priorities",
+          "Check upcoming deadlines and open tasks. In study plans, choose a topic, set the session length and track your progress."
+        ],
+        "calendario": [
+          "Study calendar",
+          "Check daily commitments and see deadlines across the month."
+        ]
+      }
+    },
+    "adote-patas": {
+      "kind": "Pet adoption",
+      "summary": "A platform for meeting dogs and cats, applying to adopt and talking to the shelter.",
+      "role": "For our final project at ETEC de Praia Grande, I built the interface and worked with the back-end team to display photos and health information on each pet’s profile.",
+      "story": "From Jujuba’s profile to a chat with the shelter",
+      "example": "The applicant meets the cat, answers questions about their home and starts a chat linked to the request. The home page and profile are real. Form and chat responses are simulated.",
+      "screens": {
+        "inicio": [
+          "Discover pets",
+          "The adoption button leads to a catalog with search, filters and favorites."
+        ],
+        "jujuba": [
+          "Pet profile",
+          "Photos, age, size and vaccination records introduce Jujuba before the application."
+        ],
+        "conversas": [
+          "Application chat",
+          "The rescue and the adopter can exchange messages and files about the pet. The chat stays linked to the request, which the adopter can cancel."
+        ],
+        "moderacao": [
+          "Moderation",
+          "The team reviews listings before publishing them in the catalog."
+        ]
+      }
+    },
+    "taskflow": {
+      "kind": "Productivity",
+      "summary": "Kanban boards with custom columns, priorities and draggable task cards.",
+      "role": "I implemented drag and drop with Vue and Pinia. Dropping a task in another column updates the board and saves the new order in the browser.",
+      "story": "A task from start to finish",
+      "example": "The recording shows priority selection and a card moving through the board to completion.",
+      "screens": {
+        "quadro": [
+          "Task board",
+          "Customize the columns for your project. Task counts update as cards move."
+        ],
+        "tarefa": [
+          "New task",
+          "Set a title, description, starting column and priority."
+        ],
+        "concluida": [
+          "Completion",
+          "Drag the card into the completed column."
+        ]
+      }
+    },
+    "trilha-santista": {
+      "kind": "Travel and maps",
+      "summary": "A guide to discovering trails in coastal São Paulo, saving favorites and exploring routes in 3D.",
+      "role": "I built search over a JSON catalog and connected the route to a 3D map. Favorites are stored in the browser and WeatherAPI supplies forecast data.",
+      "screens": {
+        "trilhas": [
+          "Trail catalog",
+          "Browse photos, save favorite trails and check the chance of rain for the day."
+        ],
+        "busca": [
+          "Search by name",
+          "Type Praia Branca to find the trail in the catalog."
+        ],
+        "mapa": [
+          "Trail map",
+          "The line over the terrain connects the start and end of the Praia Branca trail."
+        ]
+      }
+    },
+    "floricultura-jardim": {
+      "kind": "Retail management",
+      "summary": "A management system for a flower shop’s inventory, suppliers and customer records.",
+      "role": "I built PHP and JavaScript forms backed by MySQL. A postal code lookup fills address fields to reduce repeated typing.",
+      "screens": {
+        "menu": [
+          "Management menu",
+          "The menu groups products, customers, suppliers, staff and users. Tables let the team review existing records."
+        ],
+        "cadastro_produto": [
+          "Product records",
+          "Enter cost, sale price, quantity, stock limit and supplier."
+        ],
+        "cadastro_cliente": [
+          "Address lookup",
+          "ViaCEP fills street, district and city from a postal code."
+        ]
+      }
+    },
+    "life-clicks": {
+      "kind": "Photo gallery",
+      "summary": "A gallery for uploading photographs, creating personal albums and finding memories by folder.",
+      "role": "I connected folder selection to uploads. PHP associates each image with the chosen album and MySQL stores the link between albums and users.",
+      "screens": {
+        "login": [
+          "Personal access",
+          "Sign in or create an account to open the gallery."
+        ],
+        "albuns": [
+          "Album management",
+          "Create a folder and choose where to keep new photos."
+        ],
+        "fotos": [
+          "Photo grid",
+          "View the images in each album in a responsive grid."
+        ]
+      }
+    }
   }
 }

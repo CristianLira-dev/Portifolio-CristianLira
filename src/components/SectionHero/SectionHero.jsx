@@ -1,99 +1,102 @@
-import { useEffect, useRef } from "react";
-import { Application } from "@splinetool/runtime";
-import styles from "./SectionHero.module.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faGithub, faLinkedin, faWhatsapp, } from "@fortawesome/free-brands-svg-icons";
-import { useTranslation } from "react-i18next";
-import Button from "../Button/Button.jsx";
+import { useRef, useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { FiArrowDown, FiPause, FiPlay } from 'react-icons/fi'
+import { Resume, Socials } from '../Links'
 
-function SectionHero() {
-  const canvasRef = useRef(null);
-  const splineInstance = useRef(null);
-  const style_name_0 = "<";
-  const style_name_1 = "/>";
-    const { t } = useTranslation();
-
+function Wave() {
+  const { t } = useTranslation()
+  const canvas = useRef(null)
+  const [paused, setPaused] = useState(false)
+  const [ready, setReady] = useState(false)
   useEffect(() => {
-    if (canvasRef.current) {
-      const spline = new Application(canvasRef.current);
-      splineInstance.current = spline;
-
-      const sceneUrl =
-        "https://draft.spline.design/Eg0WiB1TgjHlLzlN/scene.splinecode";
-
-      spline
-        .load(sceneUrl)
+    const node = canvas.current
+    const query = matchMedia('(prefers-reduced-motion: no-preference) and (min-width: 900px)')
+    let app,
+      timer,
+      version = 0,
+      visible = false
+    const dispose = () => {
+      version++
+      clearTimeout(timer)
+      app?.dispose()
+      app = null
+      setReady(false)
     }
-
-    return () => {
-      if (splineInstance.current) {
-        // Dispose mais completo
-        if (splineInstance.current.dispose) {
-          splineInstance.current.dispose();
-        }
-        splineInstance.current = null;
+    async function load(id) {
+      try {
+        const { Application } = await import('@splinetool/runtime')
+        if (version !== id) return
+        app = new Application(node)
+        await app.load('/media/onda.splinecode')
+        if (version === id) setReady(true)
+      } catch {
+        if (version === id) dispose()
       }
-    };
-  }, []);
+    }
+    const update = () => {
+      dispose()
+      if (visible && query.matches && !navigator.connection?.saveData && !paused && !document.hidden) {
+        const id = version
+        timer = setTimeout(() => load(id), 1100)
+      }
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting
+      update()
+    })
+    observer.observe(node)
+    query.addEventListener('change', update)
+    document.addEventListener('visibilitychange', update)
+    return () => {
+      observer.disconnect()
+      query.removeEventListener('change', update)
+      document.removeEventListener('visibilitychange', update)
+      dispose()
+    }
+  }, [paused])
 
   return (
-    <section id="home" className={styles.sectionHero}>
-      <div className={styles.splineWrapper}>
-        <canvas ref={canvasRef} id="canvas3d" />
+    <>
+      <div className="wave" aria-hidden="true">
+        <canvas ref={canvas} className={ready ? 'ready' : ''} />
       </div>
-
-      <div className={styles.content}>
-        <div className={styles.name}>
-        <span>{style_name_0}</span><h1>Cristian Lira</h1> <span>{style_name_1}</span>
-        </div>
-        <p>
-          {t("hero.title")}{" "}
-          <span className={styles.gradientText}>{t("hero.style_text")}</span>
-        </p>
-        <h2>
-        {t("hero.subtitle")}
-        </h2>
-        <nav aria-label="Redes Sociais">
-          <ul className={styles.iconList}>
-            <li>
-              <a
-                className={styles.iconLink}
-                href="https://github.com/CristianLira-dev"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub"
-              >
-                <FontAwesomeIcon className={styles.icon} icon={faGithub} />
-              </a>
-            </li>
-            <li>
-              <a
-                className={styles.iconLink}
-                href="https://linkedin.com/in/cristian-albertino-de-lira-filho-280b52385"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn"
-              >
-                <FontAwesomeIcon className={styles.icon} icon={faLinkedin} />
-              </a>
-            </li>
-            <li>
-              <a
-                className={styles.iconLink}
-                href="https://wa.me/+5513996873783"
-                target="_blank"
-                rel="noopener noreferrer" aria-label="WhatsApp" >
-                <FontAwesomeIcon className={styles.icon} icon={faWhatsapp} />
-              </a>
-            </li>
-          </ul>
-        </nav>
-        <div className={styles.buttonWrapper}>
-          <Button />
-        </div>
-      </div>
-    </section>
-  );
+      {(paused || ready) && (
+        <button
+          className="icon motion"
+          onClick={() => setPaused(!paused)}
+          aria-label={t(paused ? 'play' : 'pause')}
+        >
+          {paused ? <FiPlay /> : <FiPause />}
+        </button>
+      )}
+    </>
+  )
 }
 
-export default SectionHero;
+export default function Hero() {
+  const { t } = useTranslation()
+  return (
+    <section id="home" className="hero">
+      <Wave />
+      <div className="wrap hero-inner">
+        <div className="intro">
+          <p className="signature">
+            <span>&lt;</span> Cristian Lira <span>/&gt;</span>
+          </p>
+          <h1>
+            {t('headline1')} <span>{t('headline2')}.</span>
+          </h1>
+          <p className="lead">{t('intro')}</p>
+          <div className="actions">
+            <a href="#projects" className="btn primary">
+              {t('seeProjects')} <FiArrowDown />
+            </a>
+            <Resume />
+          </div>
+          <Socials />
+        </div>
+        <img className="hero-photo" width="800" height="1328" src="/media/cristian.webp" alt="" />
+      </div>
+    </section>
+  )
+}

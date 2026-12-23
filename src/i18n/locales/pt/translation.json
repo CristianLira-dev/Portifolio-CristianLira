@@ -1,82 +1,238 @@
 {
-  "header": {
+  "metaTitle": "Cristian Lira | Desenvolvedor front-end | React e Vue",
+  "nav": {
     "home": "Início",
+    "projects": "Projetos",
     "about": "Sobre",
     "skills": "Habilidades",
-    "projects": "Projetos",
-    "contact": "Contato",
-    "language_name": "Português"
+    "contact": "Contato"
   },
-  "hero": {
-    "title": "Construindo o futuro da web com",
-    "style_text": "código e design.",
-    "subtitle": "Desenvolvedor Front-End | UI/UX Designer",
-    "button_projects": "Explorar Projetos"
+  "skip": "Ir para o conteúdo",
+  "language": "Idioma",
+  "menu": "Menu de navegação",
+  "headline1": "Desenvolvedor",
+  "headline2": "front-end",
+  "intro": "Crio interfaces com React e Vue para organizar finanças, acompanhar prazos e encontrar um pet para adotar.",
+  "seeProjects": "Ver projetos",
+  "cv": "Baixar currículo",
+  "play": "Animar fundo",
+  "pause": "Pausar animação",
+  "view": "Ver projeto",
+  "code": "Código",
+  "more": "Ver mais projetos",
+  "less": "Ver menos",
+  "visit": "Acessar site",
+  "screens": "Ver telas",
+  "expand": "Ampliar imagem",
+  "prevScreen": "Tela anterior",
+  "nextScreen": "Próxima tela",
+  "close": "Fechar",
+  "next": "Próximo projeto",
+  "contribution": "Minha contribuição",
+  "tech": "Tecnologias",
+  "team": "Equipe",
+  "demo": "Demonstração",
+  "features": "Telas e funcionalidades",
+  "missing": "Página não encontrada",
+  "aboutTitle": "Sobre mim",
+  "country": "Brasil",
+  "bio": "Sou Cristian Lira, técnico em Informática para Internet pela ETEC de Praia Grande e estudante de Análise e Desenvolvimento de Sistemas na FATEC Praia Grande.",
+  "experience": "No Adote Patas, trabalhei com a equipe de back-end para levar os dados dos animais até a ficha de adoção. No Aura Finance, desenvolvi a seleção de lançamentos que recalcula o saldo a cada clique.",
+  "areas": {
+    "0": "Componentes reutilizáveis para painéis, calendários e quadros de tarefas.",
+    "1": "Do protótipo à interface responsiva, com atenção à leitura e à navegação por teclado.",
+    "2": "Integração de APIs, autenticação e persistência de dados dos aplicativos."
   },
-  "about": {
-    "title": "Sobre Mim",
-    "description_1": "Olá! Meu nome é ",
-    "description_1_2": "tenho",
-    "description_1_3": "anos e sou um Desenvolvedor Front-End apaixonado por construir a web moderna. Meu foco está em criar interfaces performáticas, acessíveis e responsivas que resolvam problemas reais.",
-    "description_2": " Domino a construção de Single Page Applications (SPA) utilizando",
-    "description_2_2": "e",
-    "description_2_3": "sempre aplicando boas práticas de arquitetura, SEO, SSR e Clean Code. Mais do que dominar a sintaxe, entendo como conectar o Front-End ao mundo real, consumindo",
-    "description_2_4": "e integrando sistemas complexos tendo experiência com PHP e MySQL.",
-    "description_3": "Estou sempre em busca do próximo nível, sempre buscando o estudo em novas tecnologias e aprimorando minhas habilidades para entregar soluções cada vez melhores.",
-    "button": "Baixar CV"
+  "contactTitle": "Vamos conversar?",
+  "contactIntro": "Tem uma vaga, um projeto ou uma ideia? Escreva aqui ou entre em contato por e-mail.",
+  "fields": {
+    "email": "E-mail",
+    "assunto": "Assunto",
+    "mensagem": "Mensagem"
   },
-  "contact": {
-    "title": "Entre em Contato",
-    "subtitle": "Envie sua mensagem e retornarei o mais breve possível",
-    "email_placeholder": "seu@email.com",
-    "assunto_label": "Assunto",
-    "assunto_placeholder": "Sobre o que deseja falar?",
-    "menssagem": "Mensagem",
-    "email_error_required": "O e-mail é obrigatório",
-    "email_error_validate": "Por favor, insira um e-mail válido",
-    "assunto_error_required": "O assunto é obrigatório",
-    "mensagem_error_required": "A mensagem é obrigatória",
-    "language": "pt_BR",
-    "language_URL": "/langs/pt_BR.js",
-    "button": "Enviar Mensagem",
-    "loading": "Enviando..."
+  "placeholders": {
+    "email": "voce@exemplo.com",
+    "assunto": "Sobre o que vamos conversar?",
+    "mensagem": "Conte um pouco sobre sua proposta."
   },
-  "modal_contato": {
-    "success_title": "Mensagem enviada!",
-    "success_message": "Obrigado por entrar em contato. Responderei o mais breve possível.",
-    "error_title": "Erro ao enviar",
-    "error_message": "Ocorreu um erro ao enviar sua mensagem. Por favor, tente novamente mais tarde.",
-    "button": "Fechar"
+  "errors": {
+    "email": "Informe seu e-mail.",
+    "invalid": "Informe um e-mail válido.",
+    "assunto": "Informe o assunto.",
+    "mensagem": "Escreva sua mensagem."
   },
-  "footer": {
-    "title": "Desenvolvedor Front-End | UI/UX Designer",
-    "subtitle": "Construindo o futuro da web com",
-    "style_text": "código e design.",
-    "title_nav_0": "Navegação",
-    "subtitle_nav_0_0": "Início",
-    "subtitle_nav_0_1": "Sobre",
-    "subtitle_nav_0_2": "Habilidades",
-    "subtitle_nav_0_3": "Projetos",
-    "subtitle_nav_0_4": "Contato",
-    "title_nav_1": "Entre em Contato",
-    "brasil": "Brasil",
-    "title_nav_2": "Conecte-se Comigo",
-    "subtitle_nav_2_0": "Vamos construir algo incrível juntos!",
-    "button": "Baixar CV"
-  },
-  "skills": {
-    "title": "Minhas Habilidades & Competências",
-    "subtitle": "Stack técnica completa e soft skills essenciais para entregar",
-    "subtitle_highlight": " soluções de alta qualidade",
-    "tab_hard": "Hard Skills",
-    "tab_soft": "Soft Skills"
-  },
+  "sending": "Enviando…",
+  "send": "Enviar mensagem",
+  "failed": "Não foi possível enviar",
+  "retry": "Sua mensagem continua no formulário. Tente de novo ou use o link de e-mail ao lado.",
+  "sent": "Mensagem enviada",
+  "thanks": "Obrigado pelo contato. Vou responder por e-mail.",
+  "top": "Voltar ao topo",
   "projects": {
-    "title": "Meus Projetos",
-    "technologies": "Tecnologias",
-    "view_project": "Ver Projeto",
-    "code": "Código",
-    "see_more": "Ver Mais",
-    "see_less": "Ver Menos"
+    "aura-finance": {
+      "kind": "Finanças pessoais",
+      "summary": "Receitas, contas e reservas em um painel que também permite acompanhar as finanças de uma conta conjunta.",
+      "role": "Desenvolvi o painel responsivo e conectei os registros à API. Para facilitar a conferência, a seleção de linhas calcula um subtotal sem alterar o saldo da conta.",
+      "story": "Quanto sobrou de um trabalho de R$ 1.200?",
+      "example": "Na simulação, Marina seleciona o pagamento e duas despesas de R$ 320 e R$ 80. O saldo da seleção passa a R$ 800. No site, abra o tour guiado para explorar o painel sem cadastro.",
+      "screens": {
+        "resumo": [
+          "Visão do mês",
+          "Confira o mês ou oculte os valores em público. Um pagamento mensal sem data fixa só afeta o saldo depois da confirmação. Os dados são fictícios."
+        ],
+        "registros": [
+          "Seleção de lançamentos",
+          "Filtre por tipo e selecione as linhas que entram no cálculo."
+        ],
+        "despesas": [
+          "Despesas por categoria",
+          "Compare os gastos no gráfico para identificar onde foi a maior parte do orçamento."
+        ],
+        "caixinhas": [
+          "Reservas por objetivo",
+          "Separe dinheiro para uma viagem ou emergência. Mover dinheiro para a reserva não conta como despesa."
+        ],
+        "extrato": [
+          "Extrato da conta",
+          "Exporte o período em PDF, CSV ou OFX. Ao importar um extrato, revise categorias e possíveis duplicidades antes de confirmar."
+        ],
+        "celular-evolucao": [
+          "Evolução no celular",
+          "Acompanhe receitas, despesas e saldo ao longo do tempo."
+        ],
+        "celular-caixinhas": [
+          "Transferências",
+          "Escolha uma reserva e transfira um valor pelo celular."
+        ],
+        "celular-ia": [
+          "Registro com IA",
+          "Escreva “Gastei R$ 80 com transporte ontem”. A IA interpreta a frase e salva a transação quando identifica os dados."
+        ]
+      }
+    },
+    "lembrai": {
+      "kind": "Organização acadêmica",
+      "summary": "Um assistente que transforma mensagens do WhatsApp em provas, entregas e lembretes no calendário.",
+      "role": "Conectei o painel em React ao processamento de mensagens em Python. A interface reúne compromissos, tarefas pendentes e sessões de estudo para que o aluno acompanhe a semana.",
+      "story": "“Tenho prova de Cálculo sexta às 19h.”",
+      "example": "Nesta demonstração com dados fictícios, o assistente interpreta a mensagem de segunda-feira e registra a prova na sexta, dia 19. O mesmo compromisso aparece no painel e no calendário.",
+      "screens": {
+        "conversa": [
+          "Conversa no WhatsApp",
+          "Registre uma prova, pergunte “O que tenho hoje?” ou peça para marcar uma tarefa como concluída."
+        ],
+        "painel": [
+          "Prioridades do dia",
+          "Veja o próximo prazo e as pendências. Nos planos de estudo, defina o assunto e a duração das sessões e acompanhe seu progresso."
+        ],
+        "calendario": [
+          "Calendário de estudos",
+          "Consulte os compromissos por dia e veja como as entregas se distribuem no mês."
+        ]
+      }
+    },
+    "adote-patas": {
+      "kind": "Adoção responsável",
+      "summary": "Uma plataforma para conhecer cães e gatos, solicitar uma adoção e conversar com a ONG responsável.",
+      "role": "No TCC da ETEC de Praia Grande, desenvolvi a interface e trabalhei com a equipe de back-end para exibir fotos, informações de saúde e dados de cada animal na ficha de adoção.",
+      "story": "Da ficha da Jujuba à conversa com a ONG",
+      "example": "O interessado conhece a gata, responde às perguntas sobre o lar e inicia uma conversa vinculada ao pedido. A abertura e a ficha são reais. As respostas do formulário e do chat são simuladas.",
+      "screens": {
+        "inicio": [
+          "Descoberta de animais",
+          "O botão de adoção leva ao catálogo, com busca, filtros e favoritos."
+        ],
+        "jujuba": [
+          "Ficha do pet",
+          "Fotos, idade, porte e vacinação ajudam a conhecer a Jujuba antes de enviar o pedido."
+        ],
+        "conversas": [
+          "Conversa por solicitação",
+          "A ONG e o adotante podem trocar mensagens e anexos sobre o animal. O chat fica ligado ao pedido, que o adotante pode cancelar."
+        ],
+        "moderacao": [
+          "Moderação",
+          "A equipe analisa os anúncios antes de disponibilizá-los no catálogo."
+        ]
+      }
+    },
+    "taskflow": {
+      "kind": "Produtividade",
+      "summary": "Quadros Kanban com colunas personalizadas, prioridades e cartões que mudam de etapa por arraste.",
+      "role": "Implementei o arraste dos cartões com Vue e Pinia. Ao soltar uma tarefa em outra coluna, a aplicação atualiza o quadro e salva a nova ordem no navegador.",
+      "story": "Uma tarefa do início ao fim",
+      "example": "A gravação mostra a escolha de prioridade e a movimentação de um cartão pelas etapas do quadro até a conclusão.",
+      "screens": {
+        "quadro": [
+          "Quadro de trabalho",
+          "Adapte as colunas ao seu projeto. A contagem de tarefas acompanha as mudanças de etapa."
+        ],
+        "tarefa": [
+          "Cadastro de tarefa",
+          "Defina título, descrição, coluna inicial e prioridade."
+        ],
+        "concluida": [
+          "Conclusão",
+          "Arraste o cartão para a coluna de tarefas concluídas."
+        ]
+      }
+    },
+    "trilha-santista": {
+      "kind": "Turismo e mapas",
+      "summary": "Um guia para descobrir trilhas da Baixada Santista, salvar roteiros e explorar o percurso em 3D.",
+      "role": "Criei a busca a partir de um catálogo em JSON e integrei o mapa 3D ao percurso. Os favoritos ficam no navegador e a integração com a WeatherAPI consulta a previsão.",
+      "screens": {
+        "trilhas": [
+          "Catálogo regional",
+          "Explore as fotos, salve suas trilhas preferidas e confira a probabilidade de chuva para o dia."
+        ],
+        "busca": [
+          "Busca por nome",
+          "Digite Praia Branca para localizar a trilha no catálogo."
+        ],
+        "mapa": [
+          "Percurso no mapa",
+          "A linha sobre o relevo liga os pontos de início e fim da trilha da Praia Branca."
+        ]
+      }
+    },
+    "floricultura-jardim": {
+      "kind": "Gestão comercial",
+      "summary": "Sistema de gestão para reunir o estoque, os fornecedores e os cadastros de clientes de uma floricultura.",
+      "role": "Desenvolvi formulários em PHP e JavaScript ligados ao MySQL. A consulta por CEP preenche parte do endereço para evitar a repetição de dados no cadastro.",
+      "screens": {
+        "menu": [
+          "Menu de gestão",
+          "O menu reúne produtos, clientes, fornecedores, funcionários e usuários. As listagens em tabela ajudam a consultar os cadastros."
+        ],
+        "cadastro_produto": [
+          "Cadastro de produtos",
+          "Registre custo, preço, quantidade, limite de estoque e fornecedor."
+        ],
+        "cadastro_cliente": [
+          "Endereço automático",
+          "Ao consultar o CEP, o ViaCEP ajuda a preencher rua, bairro e cidade."
+        ]
+      }
+    },
+    "life-clicks": {
+      "kind": "Galeria de fotos",
+      "summary": "Uma galeria para enviar fotos, criar álbuns pessoais e localizar lembranças por pasta.",
+      "role": "Integrei a seleção de pastas ao envio de fotos. O PHP associa cada imagem ao álbum escolhido e o MySQL registra a relação entre álbum e usuário.",
+      "screens": {
+        "login": [
+          "Acesso pessoal",
+          "Faça login ou crie uma conta para abrir a galeria."
+        ],
+        "albuns": [
+          "Organização em álbuns",
+          "Crie uma pasta e escolha onde guardar as próximas fotos."
+        ],
+        "fotos": [
+          "Galeria de imagens",
+          "Veja as fotos de cada álbum em uma grade responsiva."
+        ]
+      }
+    }
   }
 }

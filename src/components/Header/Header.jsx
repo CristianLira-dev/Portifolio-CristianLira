@@ -1,96 +1,123 @@
-import styles from './Header.module.css';
-import imgEN from "../../assets/images/eua.png";
-import imgPT from "../../assets/images/brasil.png";
-import imgES from "../../assets/images/espanha.png";
-import { useTranslation } from 'react-i18next';
-import i18n from '../../i18n';
-import { useState } from 'react';
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { library } from "@fortawesome/fontawesome-svg-core";
-import { fas } from "@fortawesome/free-solid-svg-icons";
-import logoCristian from "../../assets/images/logo.png";
-import svgDireito from "../../assets/images/cantoDireito.png";
-import svgEsquerdo from "../../assets/images/cantoEsquerdo.png";
+import { useEffect, useRef, useState } from 'react'
+import { useTranslation } from 'react-i18next'
+import { FiArrowUpRight, FiChevronDown, FiGlobe, FiMenu, FiX } from 'react-icons/fi'
 
+const languages = { pt: 'Português', en: 'English', es: 'Español' }
 
-function Header() {
-    const { t, i18n } = useTranslation();
-    const [isOpen, setIsOpen] = useState(false);
+export default function Header() {
+  const { t, i18n } = useTranslation()
+  const [open, setOpen] = useState(null)
+  const [active, setActive] = useState(location.pathname.startsWith('/projetos/') ? 'projects' : 'home')
+  const header = useRef(null)
+  const menuButton = useRef(null)
+  const langButton = useRef(null)
 
-const languages = [
-  { code: "pt-BR", name: "Português", flag: imgPT },
-  { code: "en-US", name: "English", flag: imgEN },
-  { code: "es", name: "Español", flag: imgES },
-];
+  useEffect(() => {
+    const element = header.current
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty('--header', element.offsetHeight + 'px')
+    })
+    observer.observe(element)
+    const outside = (event) => {
+      if (!element.contains(event.target)) setOpen(null)
+    }
+    const scroll = () => {
+      const current = [...document.querySelectorAll('main > section[id]')]
+        .filter((node) => node.getBoundingClientRect().top <= element.offsetHeight + 75)
+        .pop()
+      if (!current) return
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+      setActive(atEnd ? 'contact' : current.id)
+    }
+    scroll()
+    document.addEventListener('pointerdown', outside)
+    window.addEventListener('scroll', scroll, { passive: true })
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('pointerdown', outside)
+      window.removeEventListener('scroll', scroll)
+    }
+  }, [])
 
-    const currentLanguage =
-        languages.find((l) => l.code === i18n.language) || languages[1];
-    
-    library.add(fas);
+  const close = () => {
+    if (open) (open === 'lang' ? langButton : menuButton).current.focus()
+    setOpen(null)
+  }
 
-    return (
-      <header className={styles.SectionHeader}>
-      <img src={svgEsquerdo}className={styles.headerEsquerdo} />
-      <img src={svgDireito} className={styles.headerDireito} />
-        <div className={styles.Logo}>
-          <img src={logoCristian} alt="Logo de Cristian Lira" />
-          <p>Cristian Lira</p>
-        </div>
-        <nav className={styles.Nav}>
-          <ul>
-            <li>
-              <a href="#home">{t("header.home")}</a>
-            </li>
-            <li>
-              <a href="#about">{t("header.about")}</a>
-            </li>
-            <li>
-              <a href="#skills">{t("header.skills")}</a>
-            </li>
-            <li>
-              <a href="#projects">{t("header.projects")}</a>
-            </li>
-            <li>
-              <a href="#contact">{t("header.contact")}</a>
-            </li>
-          </ul>
+  return (
+    <header
+      ref={header}
+      className="site-header"
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') close()
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null)
+      }}
+    >
+      <div className="wrap bar">
+        <a href="/#home" className="brand" onClick={() => setOpen(null)}>
+          <img src="/media/logo.png" width="39" height="36" alt="" />
+          Cristian Lira
+        </a>
+        <button
+          className="icon mobile-toggle"
+          aria-controls="navigation"
+          aria-expanded={open === 'menu'}
+          aria-label={t('menu')}
+          ref={menuButton}
+          onClick={() => setOpen(open === 'menu' ? null : 'menu')}
+        >
+          {open === 'menu' ? <FiX /> : <FiMenu />}
+        </button>
+        <nav id="navigation" className={open === 'menu' ? 'expanded' : ''} aria-label={t('menu')}>
+          {['home', 'projects', 'about', 'skills', 'contact'].map((id) => (
+            <a
+              key={id}
+              href={(location.pathname === '/' ? '#' : '/#') + id}
+              aria-current={id === active ? 'location' : undefined}
+              onClick={() => setOpen(null)}
+            >
+              {t('nav.' + id)}
+              {id === 'contact' && <FiArrowUpRight />}
+            </a>
+          ))}
         </nav>
-        <div className={styles.LanguageContainer}>
-          <button className={styles.SelectBtn} onClick={() => setIsOpen(!isOpen)}>
-            <img src={currentLanguage.flag} alt="" width="20" />
-
-            <span>{currentLanguage.name}</span>
-
-            <i className={`${styles.Arrow} ${isOpen ? styles.Open : ""}`}>
-              <FontAwesomeIcon icon={["fas", "angle-down"]} />
-            </i>
+        <div className="locale">
+          <button
+            ref={langButton}
+            className="locale-button"
+            aria-label={
+              i18n.resolvedLanguage.toUpperCase() +
+              ' · ' +
+              t('language') +
+              ' · ' +
+              languages[i18n.resolvedLanguage]
+            }
+            aria-expanded={open === 'lang'}
+            aria-controls="language-options"
+            onClick={() => setOpen(open === 'lang' ? null : 'lang')}
+          >
+            <FiGlobe />
+            {i18n.resolvedLanguage.toUpperCase()} <FiChevronDown />
           </button>
-
-          {isOpen && (
-            <ul className={styles.Dropdown}>
-              {languages.map((lang) => (
-                <li key={lang.code}>
-                  <button
-                    className={
-                      lang.code === i18n.language
-                        ? styles.Selected
-                        : styles.NotSelected
-                    }
-                    onClick={() => {
-                      i18n.changeLanguage(lang.code);
-                      setIsOpen(false);
-                    }}
-                  >
-                    <img src={lang.flag} alt="" width="20" />
-                    {lang.name}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
+          <div id="language-options" hidden={open !== 'lang'}>
+            {Object.entries(languages).map(([lang, name]) => (
+              <button
+                key={lang}
+                lang={lang}
+                aria-pressed={i18n.resolvedLanguage === lang}
+                onClick={() => {
+                  i18n.changeLanguage(lang)
+                  close()
+                }}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
         </div>
-      </header>
-    );
+      </div>
+    </header>
+  )
 }
-
-export default Header;

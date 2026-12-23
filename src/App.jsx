@@ -1,32 +1,60 @@
-import Divisor from './components/Divisor/Divisor.jsx';
-import Footer from './components/Footer/Footer.jsx';
-import Header from './components/Header/Header.jsx';
-import Loading from './components/Loading/Loading.jsx';
-import SectionContato from './components/SectionContato/SectionContato.jsx';
-import SectionHabilidades from './components/SectionHabilidades/SectionHabilidades.jsx';
-import SectionHero from './components/SectionHero/SectionHero.jsx';
-import SectionProjetos from './components/SectionProjetos/SectionProjetos.jsx';
-import SectionSobre from './components/SectionSobre/SectionSobre.jsx';
-import { useState } from 'react';
+import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
+import './i18n'
+import { resolveProject } from './projects'
+import Header from './components/Header/Header'
+import Footer from './components/Footer/Footer'
+import Hero from './components/SectionHero/SectionHero'
+import Projects from './components/SectionProjetos/SectionProjetos'
+import About from './components/SectionSobre/SectionSobre'
+import Skills from './components/SectionHabilidades/SectionHabilidades'
+import Contact from './components/SectionContato/SectionContato'
+import ProjectPage from './components/ProjectPage'
 
+const project = resolveProject(location.pathname)
+const home = ['/', '/index.html'].includes(location.pathname)
 
-function App() {
-  const [isLoading, setIsLoading] = useState(true);
+export default function App() {
+  const { t, i18n } = useTranslation()
+  useEffect(() => {
+    document.documentElement.lang = i18n.resolvedLanguage === 'pt' ? 'pt-BR' : i18n.resolvedLanguage
+    document.title = project ? project.name + ' | Cristian Lira' : t('metaTitle')
+    const description = project ? t('projects.' + project.slug + '.summary') : t('intro')
+    document.querySelector('meta[name="description"]').content = description
+    document.querySelector('meta[property="og:description"]').content = description
+    document.querySelector('meta[property="og:title"]').content = document.title
+  }, [t, i18n.resolvedLanguage])
 
+  useEffect(() => {
+    const target = document.getElementById(location.hash.slice(1))
+    if (target) target.scrollIntoView({ behavior: 'instant' })
+  }, [])
 
   return (
-    <main>
-      {isLoading && <Loading onComplete={() => setIsLoading(false)} />}
+    <>
+      <a className="skip" href="#main">
+        {t('skip')}
+      </a>
       <Header />
-      <SectionHero />
-      <Divisor />
-      <SectionSobre />
-      <SectionHabilidades />
-      <SectionProjetos />
-      <SectionContato />
+      <main id="main">
+        {home ? (
+          <>
+            <Hero />
+            <Projects />
+            <About />
+            <Skills />
+            <Contact />
+          </>
+        ) : project ? (
+          <ProjectPage project={project} />
+        ) : (
+          <div className="wrap missing">
+            <h1>{t('missing')}</h1>
+            <a href="/">{t('nav.home')}</a>
+          </div>
+        )}
+      </main>
       <Footer />
-    </main>
-  );
+    </>
+  )
 }
-
-export default App

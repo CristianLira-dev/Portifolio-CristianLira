@@ -1,56 +1,37 @@
-import styles from "./ModalFeedback.module.css";
-import { useTranslation } from "react-i18next";
+import PropTypes from 'prop-types'
+import { useEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
 
-function ModalFeedback({ status, errorMessage, onClose }) { // <-- Adicione errorMessage aqui
-  if (!status || status === "loading") return null;
-
-  const { t } = useTranslation();
-  const isSuccess = status === "success";
-
+export default function ModalFeedback({ status, message, onClose }) {
+  const { t } = useTranslation()
+  const dialog = useRef(null)
+  useEffect(() => {
+    if (status === 'error' || status === 'success') dialog.current.showModal()
+  }, [status])
   return (
-    <div className={styles.overlay} onClick={onClose}>
-      <div
-        className={`${styles.modal} ${isSuccess ? styles.success : styles.error}`}
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div
-          className={`${styles.iconWrapper} ${isSuccess ? styles.iconSuccess : styles.iconError}`}
-        >
-          {isSuccess ? (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          ) : (
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          )}
-        </div>
-
-        <div className={styles.content}>
-          <h3 className={styles.titulo}>
-            {isSuccess ? t("modal_contato.success_title") : t("modal_contato.error_title")}
-          </h3>
-          
-          <p className={styles.descricao}>
-            {isSuccess
-              ? t("modal_contato.success_message")
-              /* Aqui está a mágica: se tiver erro específico mostra ele, senão mostra o genérico */
-              : (errorMessage ? errorMessage : t("modal_contato.error_message"))}
-          </p>
-        </div>
-
-        <button className={styles.botaoFechar} onClick={onClose}>
-          {t("modal_contato.button")}
+    <dialog
+      ref={dialog}
+      className="feedback"
+      onClose={onClose}
+      aria-labelledby="feedback-title"
+      aria-describedby="feedback-text"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) dialog.current.close()
+      }}
+    >
+      <div>
+        <h3 id="feedback-title">{t(status === 'success' ? 'sent' : 'failed')}</h3>
+        <p id="feedback-text">{message || t(status === 'success' ? 'thanks' : 'retry')}</p>
+        <button className="btn primary" onClick={() => dialog.current.close()}>
+          {t('close')}
         </button>
-
-        <div
-          className={`${styles.linha} ${isSuccess ? styles.linhaSuccess : styles.linhaError}`}
-        />
       </div>
-    </div>
-  );
+    </dialog>
+  )
 }
 
-export default ModalFeedback;
+ModalFeedback.propTypes = {
+  status: PropTypes.string,
+  message: PropTypes.string,
+  onClose: PropTypes.func.isRequired,
+}

@@ -78,16 +78,16 @@ app.get("/api/email", (req, res) => {
 });
 
 // Rota POST de VALIDAÇÃO
-app.post("/api/email", limitadorDeEmails, (req, res) => {
-  const { email, assunto, mensagem } = req.body;
+app.post("/api/email", (req, res, next) => {
+  const { email, assunto, mensagem } = req.body || {};
   const idioma = detectarIdioma(req);
   const msg = mensagens[idioma];
 
   // Aplica trim() nos campos de texto simples
-  const emailTrimmed = (email || "").trim();
-  const assuntoTrimmed = (assunto || "").trim();
+  const emailTrimmed = typeof email === "string" ? email.trim() : "";
+  const assuntoTrimmed = typeof assunto === "string" ? assunto.trim() : "";
 
-  const mensagemTexto = stripHtml(mensagem);
+  const mensagemTexto = stripHtml(typeof mensagem === "string" ? mensagem : "");
 
   // Validação individual de cada campo com mensagem personalizada
   if (!emailTrimmed) {
@@ -110,7 +110,10 @@ app.post("/api/email", limitadorDeEmails, (req, res) => {
     return res.status(400).json({ error: msg.mensagem_required });
   }
 
-  // Passou por todas as validações
+  // Apenas formulários válidos consomem uma tentativa.
+  return next();
+}, limitadorDeEmails, (req, res) => {
+  const msg = mensagens[detectarIdioma(req)];
   return res.status(200).json({
     success: true,
     message: msg.success,

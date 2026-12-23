@@ -1,0 +1,92 @@
+// URLs, screenshots and their order are shared by all three translations.
+export const projects = [
+  {
+    slug: 'aura-finance',
+    name: 'Aura Finance',
+    repo: 'Aura-Finance',
+    site: 'https://aura-finance-system.vercel.app/',
+    accent: '#47e3af',
+    tech: ['React', 'Node.js', 'Supabase', 'Chart.js'],
+    screens: [
+      'resumo',
+      'registros',
+      'despesas',
+      'caixinhas',
+      'extrato',
+      'celular-evolucao',
+      'celular-caixinhas',
+      'celular-ia',
+    ],
+    video: true,
+  },
+  {
+    slug: 'lembrai',
+    name: 'Lembraí',
+    repo: 'Lembrai',
+    site: 'https://lembrai-chat.vercel.app/',
+    accent: '#ff709d',
+    tech: ['React', 'Node.js', 'Python', 'Evolution API', 'Supabase'],
+    screens: ['conversa', 'painel', 'calendario'],
+    cover: 'painel',
+    video: true,
+  },
+  {
+    slug: 'adote-patas',
+    name: 'Adote Patas',
+    repo: 'TCC-AdotePatas',
+    site: 'https://adotepatas.page.gd/',
+    galleryFirst: true,
+    accent: '#ff9375',
+    tech: ['JavaScript', 'Bootstrap', 'PHP', 'MySQL'],
+    screens: ['inicio', 'jujuba', 'conversas', 'moderacao'],
+    video: true,
+    team: ['Cristian Lira', 'Diogo Rodrigues', 'Marcella Rossinoli', 'Inácio Andrade', 'Giulia Baptista'],
+  },
+  {
+    slug: 'taskflow',
+    name: 'TaskFlow',
+    repo: 'TaskFlow-Kanban',
+    site: 'https://task-flow-kanban-tau.vercel.app/',
+    accent: '#ae92ff',
+    tech: ['Vue', 'Nuxt', 'Pinia', 'SortableJS'],
+    screens: ['quadro', 'tarefa', 'concluida'],
+    video: true,
+  },
+  {
+    slug: 'trilha-santista',
+    name: 'Trilha Santista',
+    repo: 'Trilha-Santista',
+    site: 'https://cristianlira-dev.github.io/Trilha-Santista/',
+    accent: '#a7d188',
+    tech: ['JavaScript', 'Mapbox GL JS', 'WeatherAPI'],
+    screens: ['trilhas', 'busca', 'mapa'],
+  },
+  {
+    slug: 'floricultura-jardim',
+    name: 'Floricultura Jardim',
+    repo: 'Sistema-Floricultura',
+    accent: '#f58b98',
+    tech: ['JavaScript', 'ViaCEP', 'PHP', 'MySQL'],
+    screens: ['menu', 'cadastro_produto', 'cadastro_cliente'],
+    cover: 'cadastro_produto',
+  },
+  {
+    slug: 'life-clicks',
+    name: 'Life Clicks',
+    repo: 'Life-Clicks',
+    accent: '#aaa0ff',
+    tech: ['JavaScript', 'PHP', 'MySQL'],
+    screens: ['login', 'albuns', 'fotos'],
+    cover: 'fotos',
+  },
+].map((project) => ({
+  ...project,
+  code: 'https://github.com/CristianLira-dev/' + project.repo,
+  path: '/projetos/' + project.slug + '/',
+  cover: project.cover || project.screens[0],
+}))
+
+export const featuredCount = 3
+export function resolveProject(path) {
+  return projects.find((project) => project.path === path.replace(/(\/index\.html|\/+)?$/, '/'))
+}
